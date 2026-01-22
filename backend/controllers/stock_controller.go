@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"mole-stock/db"
-	"mole-stock/models"
+	"alpha-stock/db"
+	"alpha-stock/models"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

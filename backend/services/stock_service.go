@@ -1,11 +1,11 @@
 package services
 
 import (
+	"alpha-stock/db"
+	"alpha-stock/models"
+	"alpha-stock/utils"
 	"encoding/json"
 	"fmt"
-	"mole-stock/db"
-	"mole-stock/models"
-	"mole-stock/utils"
 	"net/http"
 	"os"
 	"time"

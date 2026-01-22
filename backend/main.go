@@ -1,10 +1,10 @@
 package main
 
 import (
-	"mole-stock/db"
-	"mole-stock/models"
-	"mole-stock/routes"
-	"mole-stock/services"
+	"alpha-stock/db"
+	"alpha-stock/models"
+	"alpha-stock/routes"
+	"alpha-stock/services"
 )
 
 func main() {

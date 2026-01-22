@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"mole-stock/controllers"
+	"alpha-stock/controllers"
 
 	"github.com/gin-gonic/gin"
 )

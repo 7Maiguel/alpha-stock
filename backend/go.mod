@@ -1,4 +1,4 @@
-module mole-stock
+module alpha-stock
 
 go 1.24.0
 
