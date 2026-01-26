@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import type { Stock } from '../types/Stock';
-import { adaptStockList } from '../adapters/stockAdapter';
-import SearchBar from './SearchBar.vue';
+import type { Stock } from '../interfaces/Stock';
+import { getStocks } from '../services/stockService';
+import SearchBar from '@/shared/components/SearchBar.vue';
 
 const stocks = ref<Stock[]>([]);
 const loading = ref(true);
@@ -12,16 +12,7 @@ const fetchStocks = async (query: string = '') => {
   loading.value = true;
   error.value = null;
   try {
-    const url = query
-      ? `http://localhost:8080/stocks?keyword=${encodeURIComponent(query)}`
-      : 'http://localhost:8080/stocks';
-
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const data = await response.json();
-    stocks.value = adaptStockList(data);
+    stocks.value = await getStocks(query);
   } catch (err: any) {
     console.error('Error fetching stocks:', err);
     error.value = 'Failed to load stock data. Please ensure the API is running.';
@@ -76,7 +67,7 @@ const getActionColor = (action: string) => {
   <div v-else class="rounded-xl border border-white/5 bg-[#2a292e]/50 backdrop-blur-md shadow-xl">
     <table class="w-full text-left border-collapse relative">
       <thead class="sticky top-0 z-10">
-        <tr class="border-b border-white/5 bg-[#2a292e]">
+        <tr class="rounded-xl border-b border-white/5 bg-[#2a292e]">
           <th class="py-4 px-6 text-xs font-medium uppercase tracking-wider text-gray-400">Ticker</th>
           <th class="py-4 px-6 text-xs font-medium uppercase tracking-wider text-gray-400">Company</th>
           <th class="py-4 px-6 text-xs font-medium uppercase tracking-wider text-gray-400">Brokerage</th>
@@ -96,7 +87,7 @@ const getActionColor = (action: string) => {
 
         <tr v-else v-for="stock in stocks" :key="stock.id"
           class="group hover:bg-white/2 transition-colors duration-200">
-          <td class="py-4 px-6 font-medium text-white group-hover:text-emerald-400 transition-colors">
+          <td class="py-4 px-6 font-medium text-white group-hover:text-gray-300 transition-colors">
             {{ stock.ticker }}
           </td>
           <td class="py-4 px-6 text-gray-300">

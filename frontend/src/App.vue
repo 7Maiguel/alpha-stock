@@ -1,19 +1,17 @@
 <script setup lang="ts">
-import StockTable from './components/StockTable.vue';
-import BestStocksCard from './components/BestStocksCard.vue';
+import StockDashboard from './modules/stocks/views/StockDashboard.vue';
 </script>
 
 <template>
   <header class="mb-8 pt-8">
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-emerald-400 mb-2">
-      Mole Stock
+    <h1 class="text-6xl text-orange-300 font-extrabold mb-4">
+      Alpha Stock
     </h1>
     <p class="text-lg max-w-2xl">Advanced market intelligence and analysis dashboard</p>
   </header>
 
   <main>
-    <BestStocksCard />
-    <StockTable />
+    <StockDashboard />
   </main>
 </template>
 
